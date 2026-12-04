@@ -2,7 +2,7 @@
 
 Review a finalized Jupiter Perps increase against the SOL spot market at execution time. See what stop-loss and take-profit coverage is verifiable now from finalized position and request accounts.
 
-[Live demo](https://perps-trade-review.twinklingray3.chatgpt.site/)
+[Live demo](https://perps-trade-review.twinklingray3.chatgpt.site/) · [42-second walkthrough](https://youtu.be/8ZJThMnyZro)
 
 ## Run locally
 
@@ -11,7 +11,7 @@ Review a finalized Jupiter Perps increase against the SOL spot market at executi
 3. Run `npm run dev` and open `http://127.0.0.1:4191`. The public example loads by default. To review another trade, paste a finalized Jupiter SOL increase signature.
 4. Run `npm test` and `npm run verify:live` for deterministic tests and the real example.
 
-The public API fallback uses GeckoTerminal by CoinGecko. The demo labels the provider for each response. There are no install-time dependencies.
+The server falls back to GeckoTerminal by CoinGecko when the Analyst or Pro endpoint is unavailable. The demo labels the provider for each response. There are no install-time dependencies.
 
 ## How CoinGecko API is used
 
