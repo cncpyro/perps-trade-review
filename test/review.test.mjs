@@ -65,3 +65,20 @@ test('uses the fixed benchmark and passes the key via an upstream header only', 
   assert(text.includes('CoinGecko API'));
   assert(!text.includes('unit-test-key'));
 });
+
+test('uses public candles without a credential when the hosted Pro feed fails', async () => {
+  const backends = [];
+  const payload = { meta: { base: { address: SOL }, quote: { address: USDC } }, data: { attributes: { ohlcv_list: [candle(minute)] } } };
+  const route = makeMarketEndpoint({
+    clock: () => (minute + 65) * 1000,
+    fetcher: async (url, { headers }) => {
+      backends.push([new URL(url).hostname, headers['x-cg-pro-api-key']]);
+      return backends.length === 1 ? new Response(null, { status: 403 }) : Response.json(payload);
+    }
+  });
+  const response = await route(new Request('https://test.invalid/api/sol-market?minute=' + minute), { COINGECKO_API_KEY: 'unit-test-key' });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('cache-control'), 'public, max-age=60');
+  assert.equal((await response.json()).provider, 'GeckoTerminal by CoinGecko');
+  assert.deepEqual(backends, [['pro-api.coingecko.com', 'unit-test-key'], ['api.geckoterminal.com', undefined]]);
+});
