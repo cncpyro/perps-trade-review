@@ -24,7 +24,7 @@ async function requestMarket(minute, key, fetcher) {
   const query = new URLSearchParams({ before_timestamp: String(minute + 59), limit: '16', currency: 'usd', token: 'base' });
   const headers = { accept: 'application/json' };
   if (key) headers['x-cg-pro-api-key'] = key;
-  const response = await fetcher(origin + path + '?' + query, { headers, redirect: 'error', signal: AbortSignal.timeout(key ? 4000 : 7500) })
+  const response = await fetcher(origin + path + '?' + query, { headers, redirect: 'manual', signal: AbortSignal.timeout(key ? 4000 : 7500) })
     .catch(() => { throw Error('Upstream connection failed'); });
   if (!response.ok) throw Error('Upstream HTTP ' + response.status);
   const payload = await response.json();
@@ -52,7 +52,7 @@ async function requestAvailableMarket(minute, key, fetcher) {
   return requestMarket(minute, undefined, fetcher);
 }
 
-export function makeMarketEndpoint({ fetcher = fetch, clock = Date.now } = {}) {
+export function makeMarketEndpoint({ fetcher = (url, options) => fetch(url, options), clock = Date.now } = {}) {
   const cache = new Map();
   const running = new Map();
   const requests = [];
