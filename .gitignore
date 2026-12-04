@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.openai/*.local.*
+.playwright-cli/
+outputs/
+brag-output/
+submission/
+node_modules/
+dist/.openai/
+dist/server/

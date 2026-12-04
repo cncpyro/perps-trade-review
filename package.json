@@ -1,0 +1,13 @@
+{
+  "name": "perps-trade-review",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node --use-system-ca --env-file-if-exists=.env scripts/preview.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verify:live": "node --use-system-ca --env-file-if-exists=.env scripts/verify-live.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}
