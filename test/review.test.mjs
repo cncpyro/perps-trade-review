@@ -55,6 +55,7 @@ test('uses the fixed benchmark and passes the key via an upstream header only', 
       assert(new URL(url).pathname.includes(POOL));
       assert.equal(new URL(url).searchParams.get('before_timestamp'), String(minute + 59));
       assert.equal(options.headers['x-cg-pro-api-key'], 'unit-test-key');
+      assert.equal(options.redirect, 'manual');
       assert(!url.includes('unit-test-key'));
       return Response.json(payload);
     }
