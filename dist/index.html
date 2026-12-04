@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Review a verified Jupiter Perps fill alongside SOL spot market data and current exit evidence.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <title>Perps Trade Review</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="wrap masthead"><a class="brand" href="./">Perps Trade Review</a><span class="network">Solana mainnet</span></header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="intro">
+      <div><h1 id="intro">What was the market doing <em>when you filled?</em></h1></div>
+      <p>Review a finalized Jupiter Perps transaction alongside the SOL spot market at the time. Then check what exit protection is verifiable now.</p>
+    </section>
+    <form id="lookup" class="search">
+      <label for="signature">Jupiter Perps transaction signature</label>
+      <div class="search-controls"><input id="signature" name="signature" required maxlength="88" autocomplete="off" spellcheck="false" placeholder="Paste a public SOL increase transaction signature">
+      <button type="submit" class="primary" id="review">Review transaction</button></div>
+      <button type="button" id="sample" class="text-action">Load a verified public SOL example</button>
+    </form>
+    <p id="status" class="status" role="status" aria-live="polite">Loading a public example…</p>
+    <section id="result" aria-label="Trade review" hidden>
+      <div class="report-bar">
+        <div><h2 id="verdict"></h2><p id="blocktime"></p></div>
+        <a id="explorer" target="_blank" rel="noreferrer">View on Solana Explorer</a>
+      </div>
+      <div class="report">
+        <section class="market panel" aria-labelledby="market-title">
+          <header class="panel-head"><div><h3 id="market-title">SOL spot at execution</h3><p>Orca SOL / USDC pool · 1-minute candles · UTC</p></div><a id="source" href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">Data by CoinGecko API</a></header>
+          <p class="notice" id="market-note" hidden></p>
+          <div id="market-content" hidden>
+            <dl class="metrics"><div><dt>Last full minute close</dt><dd id="prior"></dd></div><div><dt>Execution-minute range</dt><dd id="range"></dd></div><div><dt>Prior 15-minute volume</dt><dd id="volume"></dd></div></dl>
+            <figure><canvas id="chart" aria-label="SOL spot candles around the verified execution minute" role="img"></canvas><figcaption><span>■ Transaction minute</span><span id="coverage"></span></figcaption></figure>
+            <p class="method">The execution-minute range can include trades after the fill. Spot candles are market context. Jupiter's fill price and spot prices come from different sources.</p>
+            <details><summary>View source candles and timestamps</summary><div class="table-scroll"><table><thead><tr><th scope="col">UTC</th><th scope="col">Open</th><th scope="col">High</th><th scope="col">Low</th><th scope="col">Close</th><th scope="col">Volume</th></tr></thead><tbody id="candles"></tbody></table></div></details>
+          </div>
+        </section>
+        <section class="position panel" aria-labelledby="position-title">
+          <header class="panel-head"><div><h3 id="position-title">Position and exits now</h3><p>Finalized Jupiter accounts</p></div></header>
+          <div id="positions"></div>
+          <p class="method">Missing exit evidence stays unverified. Current coverage can differ from what existed at execution.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">Read-only · No wallet connection · Uses public transaction and market data</footer>
+</body>
+</html>
