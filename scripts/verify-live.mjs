@@ -5,7 +5,7 @@ import { buildMarketWindow, corroborate, summarizeMarket } from '../dist/review.
 import { makeMarketEndpoint } from './market.mjs';
 
 const { signature } = JSON.parse(await readFile(new URL('../dist/sample.json', import.meta.url), 'utf8'));
-const evidence = await inspect(makeRpc(), signature);
+const evidence = await inspect(makeRpc(), signature, [], { archiveOnMiss: true });
 const status = corroborate(evidence.transaction, evidence.positions);
 assert.equal(status.state, 'verified');
 const market = await makeMarketEndpoint()(new Request('http://localhost/api/sol-market?minute=' + status.minute), process.env);

@@ -21,7 +21,7 @@ The key stays on the server. The route accepts a completed UTC minute within the
 
 ## How Solana is used
 
-The browser verifies a finalized transaction, matches the executed increase to the actual SOL position, and shows the block time and transaction link. A different position in the same transaction cannot supply the market identity. It reads current positions and exit requests from finalized Jupiter program accounts and reports unavailable evidence as unverified.
+The browser verifies a finalized transaction, matches the executed increase to the actual SOL position, and shows the block time and transaction link. When PublicNode lacks the older example, the browser labels it **Recorded example** and decodes only that signature's finalized Jupiter instructions from `dist/sample.json`. Current positions and exit requests still come from live account reads. The CLI verification checks the actual transaction using Solana's mainnet RPC as a fallback, independent of the recorded example. A different position in the same transaction cannot supply the market identity. It reads current positions and exit requests from finalized Jupiter program accounts and reports unavailable evidence as unverified.
 
 ## What was built for Long Tail
 

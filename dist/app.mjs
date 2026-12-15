@@ -7,6 +7,7 @@ const shortTime = seconds => new Date(seconds * 1000).toISOString().slice(11, 16
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
 let attempt = 0;
 let chartWindow;
+let sampleCapture;
 
 function element(tag, content, style) {
   const node = document.createElement(tag);
@@ -130,10 +131,11 @@ async function review() {
   get('sample').disabled = true;
   status('Reading the finalized Jupiter transaction…');
   try {
-    const evidence = await inspect(rpc, signature.text);
+    const evidence = await inspect(rpc, signature.text, [], { capture: sampleCapture });
     if (active !== attempt) return;
     const verdict = corroborate(evidence.transaction, evidence.positions);
-    get('verdict').textContent = verdict.label;
+    get('verdict').textContent = evidence.type === 'recorded-fill'
+      ? 'Recorded example \u00b7 ' + verdict.label : verdict.label;
     get('verdict').dataset.state = verdict.state;
     const tx = evidence.transaction;
     get('blocktime').textContent = tx?.time
@@ -171,6 +173,7 @@ async function loadSample() {
     if (!response.ok) throw Error('Sample unavailable');
     const sample = await response.json();
     if (startingAttempt !== attempt) return;
+    sampleCapture = sample.capture;
     get('signature').value = sample.signature;
     await review();
   } catch {

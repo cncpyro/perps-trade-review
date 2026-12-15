@@ -83,3 +83,60 @@ test('uses public candles without a credential when the hosted Pro feed fails', 
   assert.equal((await response.json()).provider, 'GeckoTerminal by CoinGecko');
   assert.deepEqual(backends, [['pro-api.coingecko.com', 'unit-test-key'], ['api.geckoterminal.com', undefined]]);
 });
+
+import { makeRpc, RPC_URL } from '../dist/solana.mjs';
+
+test('looks up a missing older fill at finalized commitment and verifies its signature', async () => {
+  const calls = [];
+  const rpc = makeRpc(async (url, options) => {
+    const data = JSON.parse(options.body);
+    calls.push([url, data.method, data.params[1].commitment]);
+    return Response.json({ id: data.id, result: url === RPC_URL ? null :
+      { transaction: { signatures: ['chosen'] }, slot: 477346540 } });
+  });
+  const params = ['chosen', { commitment: 'finalized' }];
+  assert.equal((await rpc.get('getTransaction', params, { archiveOnMiss: true })).slot, 477346540);
+  assert.deepEqual(calls, [[RPC_URL, 'getTransaction', 'finalized'],
+    ['https://api.mainnet-beta.solana.com', 'getTransaction', 'finalized']]);
+  await assert.rejects(rpc.get('getTransaction', ['other', params[1]], { archiveOnMiss: true }), /archive/);
+  assert.equal(await rpc.get('getTransaction', params), null);
+  assert.equal(await rpc.get('getAccountInfo', params, { archiveOnMiss: true }), null);
+  assert.equal(calls.length, 6);
+});
+
+test('an archive miss stays missing and a primary hit needs no second request', async () => {
+  let calls = 0;
+  const rpc = makeRpc(async (_, options) => {
+    const data = JSON.parse(options.body);
+    calls++;
+    return Response.json({ id: data.id, result: data.params[0] === 'present' ? { slot: 55 } : null });
+  });
+  const lookup = sig => rpc.get('getTransaction', [sig, { commitment: 'finalized' }], { archiveOnMiss: true });
+  assert.equal(await lookup('absent'), null);
+  assert.equal((await lookup('present')).slot, 55);
+  assert.equal(calls, 3);
+});
+
+import { readFile } from 'node:fs/promises';
+import { inspect } from '../dist/solana.mjs';
+
+test('recorded example reproduces the increase but supplies no current exit evidence', async () => {
+  const { signature, capture } = JSON.parse(await readFile(new URL('../dist/sample.json', import.meta.url)));
+  const methods = [];
+  const rpc = { async get(method) {
+    methods.push(method);
+    if (method === 'getTransaction') return null;
+    throw Error('live account unavailable');
+  } };
+  const example = await inspect(rpc, signature, [], { capture });
+  assert.equal(example.type, 'recorded-fill');
+  assert.equal(example.transaction.slot, 477346540);
+  assert.ok(example.transaction.events.includes('Increase applied'));
+  assert.ok(methods.includes('getAccountInfo'));
+  assert.deepEqual(example.positions, []);
+  assert.notEqual(corroborate(example.transaction, example.positions).state, 'verified');
+  const changed = structuredClone(capture);
+  changed.transaction.signatures[0] = 'different';
+  assert.equal((await inspect(rpc, signature, [], { capture: changed })).transaction, null);
+  assert.equal((await inspect(rpc, signature)).transaction, null);
+});

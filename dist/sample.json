@@ -1,4 +1,95 @@
 {
   "signature": "4XDHNgq5FwF96QvGHPXshvXWTUHMNjGyeizdFSBMab4vVsvj9z6tTuRtADFxNXfE8r9ubhXDyggKTVjEWwwuBtnP",
-  "verifiedAt": "2026-12-04T10:51:00.777Z"
+  "verifiedAt": "2026-12-04T10:51:00.777Z",
+  "recordedAt": "2026-12-15T23:51:22.211Z",
+  "source": "Solana mainnet at finalized commitment, Jupiter instructions only",
+  "capture": {
+    "slot": 477346540,
+    "blockTime": 1796381445,
+    "meta": {
+      "err": null,
+      "innerInstructions": [
+        {
+          "index": 8,
+          "instructions": [
+            {
+              "accounts": [
+                "37hJBDnntwqhGbK7L6M1bLyvccj4u55CCUiLPdYkiqBN"
+              ],
+              "data": "4DRpSvv25WyVNr1Bx6ic1C583kFXPsAbwTgsS1v6kkctmhUaRcsBAL2pz2avad6MB3GTftFQGzZAHLCJcNLng7WhS2P8MMw5LCatT9CsYwFwvbpVReW5j7BSzWwLWJrrr9Z6crMacDYqNwWwsLZrCHxhY7xfM4eV3KDGkfkwBnFeGxAY6Fsheuh2SawjaDheo1Ls6roTSWGEij8WQ44HxjnSebBUYpAX6tbygM53rt4a1NJCbtWg2vPvfmZNZJBqU9dijAukVrRRkbHUvhVUUjqpYasuWcmDoB35Lv6JvrRjZNcBHoqusiRPEh3NHZe7o6a24GLHkkdNx1UQR5AgngoaYkNa4YtDeqMp9PwHZTCiho82NaF4MrvAHvaueW5damgHx6HibEQCFu9x2EA2eR7aAcN7TthePyrPAddryyxHdvF4oPv3bR7EGP9oKaYkvwLRPQocPgMCeP7jahCyZcSR5vDNaDMX6X8N2DcG5ZeH5zSRFHLGReYAd4UsLyrQbWdTMo5FM",
+              "programId": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+              "stackHeight": 2
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "instructions": [
+            {
+              "accounts": [
+                "37hJBDnntwqhGbK7L6M1bLyvccj4u55CCUiLPdYkiqBN"
+              ],
+              "data": "Cdfg2UqQHYyQ8zMDnqimJVPLc55rP4YqjbgVM7c6hvbJCKw8hYjPocBuW7nDgJwRpH9qybcP3vAy8FjY4RaJ8sxGwEvwx5qijW3qcxfocfPivJwBMBd5x8uEHCKKwAc9bVjXTgAQpVZJzeF83ebEvaZpQEpq8D8tfN9SSs3bgWpE8GwxcGm5Jf",
+              "programId": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+              "stackHeight": 2
+            }
+          ]
+        }
+      ]
+    },
+    "transaction": {
+      "signatures": [
+        "4XDHNgq5FwF96QvGHPXshvXWTUHMNjGyeizdFSBMab4vVsvj9z6tTuRtADFxNXfE8r9ubhXDyggKTVjEWwwuBtnP"
+      ],
+      "message": {
+        "instructions": [
+          {
+            "accounts": [
+              "H3dDE6K6uqBp5kBKctH6w8hzpV5eAmxUiqvcdHxuE9i4",
+              "H4ND9aYttUVLFmNypZqLjZ52FYiGvdEB45GmwNoKEjTj",
+              "5BUwFW4nRbftYTDMbgxykoFWqWHPzahFSNAaaaJtVKsq",
+              "2hki1VBwT1GhvrUxuxhBgvD1vs4YvV2oNsGqVQsT7QQq",
+              "EbWSFdPhJmG5xeCE4ALfZAQwDWpt7bwBJnTCs3dJ1fde",
+              "GMwUhGFYjBFihHdn6epjCyqFmK9mqaLwNe6YwUc92HEC",
+              "7xS2gz2bTp3fwCC7knJvUWTEU9Tycczu6VhJYKgi1wdz",
+              "FYq2BWQ1V5P1WFBqr3qB2Kb5yHVvSv7upzKodgQE5zXh",
+              "FYq2BWQ1V5P1WFBqr3qB2Kb5yHVvSv7upzKodgQE5zXh",
+              "7xS2gz2bTp3fwCC7knJvUWTEU9Tycczu6VhJYKgi1wdz",
+              "FYq2BWQ1V5P1WFBqr3qB2Kb5yHVvSv7upzKodgQE5zXh",
+              "FYq2BWQ1V5P1WFBqr3qB2Kb5yHVvSv7upzKodgQE5zXh",
+              "BUvduFTd2sWFagCunBPLupG8fBTJqweLw9DuhruNFSCm",
+              "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "37hJBDnntwqhGbK7L6M1bLyvccj4u55CCUiLPdYkiqBN",
+              "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu"
+            ],
+            "data": "CJZd1QCuFYN",
+            "programId": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+            "stackHeight": 1
+          },
+          {
+            "accounts": [
+              "H3dDE6K6uqBp5kBKctH6w8hzpV5eAmxUiqvcdHxuE9i4",
+              "J3vv4T9dfUsoYPSW5n6ivxJ5BHeU1odbf7svqYbK5gq2",
+              "3S5oZP1u3WRxXk4C3ghBSA9jrxCmKJfvUiEYAwgbD5QV",
+              "5BUwFW4nRbftYTDMbgxykoFWqWHPzahFSNAaaaJtVKsq",
+              "2hki1VBwT1GhvrUxuxhBgvD1vs4YvV2oNsGqVQsT7QQq",
+              "EbWSFdPhJmG5xeCE4ALfZAQwDWpt7bwBJnTCs3dJ1fde",
+              "GMwUhGFYjBFihHdn6epjCyqFmK9mqaLwNe6YwUc92HEC",
+              "7xS2gz2bTp3fwCC7knJvUWTEU9Tycczu6VhJYKgi1wdz",
+              "So11111111111111111111111111111111111111112",
+              "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "11111111111111111111111111111111",
+              "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+              "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+              "37hJBDnntwqhGbK7L6M1bLyvccj4u55CCUiLPdYkiqBN",
+              "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu"
+            ],
+            "data": "MVV5dsBmsVT",
+            "programId": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+            "stackHeight": 1
+          }
+        ]
+      }
+    }
+  }
 }

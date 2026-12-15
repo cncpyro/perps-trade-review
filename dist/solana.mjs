@@ -209,8 +209,8 @@ export function makeRpc(fetcher = fetch, url = RPC_URL) {
     if (!allowed.has(method)) throw new Error('RPC method outside read-only allowlist');
     return {jsonrpc: '2.0', id: ++next, method, params};
   };
-  const post = async (body) => {
-    const reply = await fetcher(url, {
+  const post = async (body, endpoint = url) => {
+    const reply = await fetcher(endpoint, {
       method: 'POST', body: JSON.stringify(body), headers: {'Content-Type': 'application/json'},
       signal: AbortSignal.timeout(12000), cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer'
     });
@@ -218,11 +218,22 @@ export function makeRpc(fetcher = fetch, url = RPC_URL) {
     return reply.json();
   };
   return {
-    async get(method, params) {
+    async get(method, params, { archiveOnMiss = false } = {}) {
       const request = encode(method, params);
       const data = await post(request);
       if (data?.error || data?.id !== request.id || !Object.hasOwn(data, 'result')) {
         throw new Error('Public RPC could not verify the requested record.');
+      }
+      // Only the transaction selected for review needs an archival lookup.
+      // Keep the bounded account history and current exit checks on the original RPC.
+      if (data.result === null && archiveOnMiss && method === 'getTransaction' &&
+          url === RPC_URL && params[1]?.commitment === 'finalized') {
+        const archive = await post(request, 'https://api.mainnet-beta.solana.com');
+        if (archive?.error || archive?.id !== request.id || !Object.hasOwn(archive, 'result') ||
+            (archive.result !== null && archive.result?.transaction?.signatures?.[0] !== params[0])) {
+          throw new Error('The archive could not confirm this transaction.');
+        }
+        return archive.result;
       }
       return data.result;
     },
@@ -291,7 +302,7 @@ async function checkPosition(rpc, address, explicit, txRequests, options = {}) {
   return snapshot(positionNow, requests, {slot: current.context.slot, scope: scope ?? 'Verified using current accounts.', issues});
 }
 
-export async function inspect(rpc, input, explicit = []) {
+export async function inspect(rpc, input, explicit = [], { archiveOnMiss = false, capture = null } = {}) {
   const id = identifier(input);
   if (!id) throw new Error('Enter a public wallet address, a Jupiter Perps position address, or a Solana transaction signature.');
   if (explicit.length > 8 || explicit.some(value => identifier(value)?.type !== 'position')) {
@@ -313,7 +324,10 @@ export async function inspect(rpc, input, explicit = []) {
     const message = positions.length ? limit : 'No Jupiter Perps position was verified for this wallet in the recent activity checked.';
     return {type: 'live', transaction: null, positions, message};
   }
-  const tx = await rpc.get('getTransaction', [id.text, txOptions]);
+  const live = await rpc.get('getTransaction', [id.text, txOptions], { archiveOnMiss });
+  // Only the documented example may use its recorded, finalized Jupiter instructions.
+  const recorded = live === null && capture?.transaction?.signatures?.[0] === id.text;
+  const tx = recorded ? capture : live;
   if (!tx) return {type: 'live', transaction: null, positions: [],
     message: 'The public RPC did not return this finalized transaction. It may be recent, unavailable to this provider, or for a different network.'};
   if (!tx.meta || !Object.hasOwn(tx.meta, 'err')) {
@@ -330,5 +344,5 @@ export async function inspect(rpc, input, explicit = []) {
   const positions = settlements.flatMap(result => result.status === 'fulfilled' && result.value ? [result.value] : []);
   const message = !positionIds.length ? 'No supported Jupiter Perps instruction was found in this transaction.' :
     positions.length < positionIds.length ? 'Some position accounts could not be resolved in the current chain snapshot.' : null;
-  return {type: 'live', transaction, positions, message};
+  return {type: recorded ? 'recorded-fill' : 'live', transaction, positions, message};
 }
